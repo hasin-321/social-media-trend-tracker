@@ -2,6 +2,19 @@
 
 NLP sentiment analysis and keyword trend tracking pipeline using **Reddit API data**, **TextBlob**, **TF-IDF + SMOTE + Logistic Regression**, and an interactive **Streamlit + Plotly** dashboard.
 
+## Architecture
+
+```mermaid
+flowchart TD
+    API["Reddit34 RapidAPI<br/>(via RAPIDAPI_KEY env var)"] --> CSV["reddit_dataset.csv<br/>(or 15-post Demo Mode)"]
+    CSV --> CLEAN["clean_text()<br/>(Strip URLs, mentions, non-alpha chars)"]
+    CLEAN --> TB["TextBlob Polarity<br/>(Positive / Neutral / Negative)"]
+    CLEAN --> KW["Top Keywords & Mean TF-IDF<br/>(unigrams + bigrams)"]
+    TB --> ML["Notebook ML Pipeline<br/>(TfidfVectorizer → SMOTE → LogisticRegression + GridSearchCV)"]
+    TB --> UI["Streamlit + Plotly Dashboard<br/>(app.py + Live Sentiment Tester)"]
+    KW --> UI
+```
+
 ## Features
 
 - **Data Collection (`social_media_trend_tracker.ipynb`):** Fetches Reddit comments via RapidAPI using the `RAPIDAPI_KEY` environment variable (no hardcoded secrets) and caches to `reddit_dataset.csv`.
